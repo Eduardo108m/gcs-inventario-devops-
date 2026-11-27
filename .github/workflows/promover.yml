@@ -25,7 +25,7 @@ permissions:
 jobs:
   validar-origen:
     if: github.ref == 'refs/heads/main' && inputs.confirmacion == 'PROMOVER'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, gcs-lab]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
