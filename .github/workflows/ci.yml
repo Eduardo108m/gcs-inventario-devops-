@@ -21,7 +21,7 @@ jobs:
         run: >-
           bash scripts/validate-branch-flow.sh "$GITHUB_EVENT_NAME"
           "${GITHUB_BASE_REF:-}" "${GITHUB_HEAD_REF:-}"
-      - uses: actions/setup-node@249970729cb0ef3589644e289645e5dc5ba9c38
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24.22.2'
           cache: npm
@@ -32,11 +32,7 @@ jobs:
       - if: github.event_name == 'push'
         run: bash scripts/build-image.sh "$GITHUB_SHA" "$GITHUB_REF_NAME" "$GITHUB_RUN_ID"
       - if: github.event_name == 'push'
-        name: Conservar artefacto verificable en almacen local
-        run: |
-          mkdir -p "$HOME/.local/state/gcs-v4/artifacts"
-          rm -rf "$HOME/.local/state/gcs-v4/artifacts/${{ github.ref_name }}-${{ github.sha }}"
-          cp -a dist "$HOME/.local/state/gcs-v4/artifacts/${{ github.ref_name }}-${{ github.sha }}"
+        run: mkdir -p "$HOME/.local/state/gcs-v4/artifacts" && rm -rf "$HOME/.local/state/gcs-v4/artifacts/${{ github.ref_name }}-${{ github.sha }}" && cp -a dist "$HOME/.local/state/gcs-v4/artifacts/${{ github.ref_name }}-${{ github.sha }}"
   staging-develop:
     needs: verificar
     if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
@@ -49,8 +45,5 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - name: Recuperar artefacto de develop
-        run: |
-          rm -rf dist
-          cp -a "$HOME/.local/state/gcs-v4/artifacts/develop-${{ github.sha }}" dist
+      - run: rm -rf dist && cp -a "$HOME/.local/state/gcs-v4/artifacts/develop-${{ github.sha }}" dist
       - run: bash scripts/deploy.sh staging dist "$GITHUB_SHA" "$GITHUB_RUN_ID" develop

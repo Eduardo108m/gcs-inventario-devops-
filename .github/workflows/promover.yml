@@ -49,10 +49,7 @@ jobs:
         with:
           ref: ${{ inputs.revision }}
           persist-credentials: false
-      - name: Recuperar artefacto inmutable de main
-        run: |
-          rm -rf dist
-          cp -a "$HOME/.local/state/gcs-v4/artifacts/main-${{ inputs.revision }}" dist
+      - run: rm -rf dist && cp -a "$HOME/.local/state/gcs-v4/artifacts/main-${{ inputs.revision }}" dist
       - name: Promover la imagen conservada sin reconstruir
         env:
           GCS_RUN_ID: ${{ inputs.run_id }}
