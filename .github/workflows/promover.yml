@@ -49,12 +49,10 @@ jobs:
         with:
           ref: ${{ inputs.revision }}
           persist-credentials: false
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ inputs.run_id }}
-          name: gcs-image-${{ inputs.revision }}
-          path: dist
+      - name: Recuperar artefacto inmutable de main
+        run: |
+          rm -rf dist
+          cp -a "$HOME/.local/state/gcs-v4/artifacts/main-${{ inputs.revision }}" dist
       - name: Promover la imagen conservada sin reconstruir
         env:
           GCS_RUN_ID: ${{ inputs.run_id }}
