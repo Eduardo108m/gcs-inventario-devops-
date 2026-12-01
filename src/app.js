@@ -30,6 +30,7 @@ function createApp() {
   });
   app.get('/productos', (req, res) => res.json(productos));
   app.get('/health', (req, res) => res.json({ estado: 'ok', revision: process.env.BUILD_SHA || 'local' }));
+  app.use(express.static(require('node:path').join(__dirname, 'public')));
   app.use((req, res) => enviarError(res, 404,
     'RUTA_NO_ENCONTRADA', 'Ruta no encontrada'));
   app.use(manejarError);

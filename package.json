@@ -25,7 +25,8 @@
     "testEnvironment": "node",
     "collectCoverageFrom": [
       "src/**/*.js",
-      "!src/server.js"
+      "!src/server.js",
+      "!src/public/**"
     ],
     "coverageReporters": [
       "text",
@@ -38,5 +39,5 @@
       "js-yaml": "4.3.2"
     }
   },
-  "gcsPhase": "inventario"
+  "gcsPhase": "web"
 }
