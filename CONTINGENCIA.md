@@ -7,3 +7,5 @@
   1. Registro de observación técnica explícita en *Files changed* del PR `#2`.
   2. Corrección real en código (`Cache-Control: no-store` en `/productos`) y ampliación de pruebas para cobertura de errores `400`/`413`.
   3. Verificación de nuevo SHA con `eslint`, `jest --coverage` y pipeline CI `verificar` en verde antes de integrar a `develop`.
+
+- Verificación entre pares registrada en rama de revisión.
