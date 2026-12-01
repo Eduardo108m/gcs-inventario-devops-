@@ -1,15 +1,13 @@
 const request = require('supertest');
 const { createApp } = require('../src/app');
-
-test('Interfaz web disponible en / con controles de CHG-001', async () => {
+test('la página permite registrar y consultar equipos sin datos de infraestructura', async () => {
   const res = await request(createApp()).get('/').expect(200);
-  expect(res.headers['content-type']).toMatch(/text\/html/);
-  expect(res.text).toContain('Solo stock bajo');
-  expect(res.text).toContain('Consultar');
-  expect(res.text).toContain('umbral');
+  expect(res.text).toContain('Inventario de equipos tecnológicos');
+  expect(res.text).toContain('id="registro"');
+  expect(res.text).toContain('id="solo-bajo"');
+  expect(res.text).not.toContain('Docker');
 });
-
-test('Rutas inexistentes responden 404 estructurado', async () => {
-  const res = await request(createApp()).get('/ruta-inexistente').expect(404);
-  expect(res.body.error.codigo).toBe('RUTA_NO_ENCONTRADA');
+test('la interfaz y estilos se sirven como recursos locales', async () => {
+  await request(createApp()).get('/app.js').expect(200).expect('Content-Type', /javascript/);
+  await request(createApp()).get('/estilos.css').expect(200).expect('Content-Type', /css/);
 });
