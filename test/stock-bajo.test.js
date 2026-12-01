@@ -40,3 +40,20 @@ test('RF-01: rechaza datos inválidos con 400 y contenido no JSON con 415', asyn
     .send('{mal_json')
     .expect(400);
 });
+
+test('RF-01/RF-02: envía Cache-Control no-store, rechaza array/nombre no-string y 413 >16 KiB', async () => {
+  const app = createApp();
+  const lista = await request(app).get('/productos').expect(200);
+  expect(lista.headers['cache-control']).toBe('no-store');
+
+  await request(app).post('/productos').send([]).expect(400);
+  await request(app).post('/productos').send({ nombre: 123, stock: 2 }).expect(400);
+
+  const enorme = 'a'.repeat(17 * 1024);
+  const res413 = await request(app)
+    .post('/productos')
+    .set('Content-Type', 'application/json')
+    .send(JSON.stringify({ nombre: enorme, stock: 1 }))
+    .expect(413);
+  expect(res413.body.error.codigo).toBe('CUERPO_EXCESIVO');
+});

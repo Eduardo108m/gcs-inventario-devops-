@@ -9,6 +9,10 @@ function createApp() {
   let siguienteId = 1;
 
   app.use(express.json({ limit: '16kb', strict: false }));
+  app.use('/productos', (_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  });
 
   app.post('/productos', (req, res) => {
     if (req.is('application/json') === false) {
