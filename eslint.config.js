@@ -18,3 +18,8 @@ module.exports = [
     },
   },
 ];
+
+module.exports.push({ files: ['src/**/*.js'],
+  languageOptions: { globals: { __dirname: 'readonly' } } });
+module.exports.push({ files: ['src/public/**/*.js'],
+  languageOptions: { globals: { document: 'readonly', fetch: 'readonly' } } });
