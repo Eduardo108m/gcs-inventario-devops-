@@ -1,3 +1,4 @@
+const path = require('node:path');
 const express = require('express');
 const { validarProducto } = require('./producto');
 const { enviarError, manejarError } = require('./errores');
@@ -42,6 +43,8 @@ function createApp() {
     estado: 'ok',
     revision: process.env.BUILD_SHA || 'local',
   }));
+
+  app.use(express.static(path.join(process.cwd(), 'public')));
 
   app.use((_req, res) => enviarError(res, 404, 'RUTA_NO_ENCONTRADA', 'Ruta no encontrada'));
   app.use(manejarError);
